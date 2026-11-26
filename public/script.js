@@ -350,6 +350,13 @@ if (botaoGraficos && graficos) {
     });
 }
 
+const botaoPdf = document.getElementById("botaoPdf");
+if (botaoPdf) {
+    botaoPdf.addEventListener("click", () => {
+        window.location.href = "/api/pdf";
+    });
+}
+
 async function mostrarQuantidadeProdutos() {
   const elemento = document.getElementById("quantidadeProdutos");
 

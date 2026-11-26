@@ -1,4 +1,3 @@
-
 from flask import Flask, request, send_file, jsonify
 from io import BytesIO
 from collections import Counter
@@ -6,6 +5,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 app = Flask(__name__)
  
@@ -58,6 +62,55 @@ def gerar_graficos():
         mimetype="image/png",
         as_attachment=False,
         download_name="graficos.png"
+    )
+
+
+@app.post("/pdf")
+def gerar_pdf():
+    dados = request.get_json(silent=True) or {}
+    produtos = dados.get("produtos", [])
+
+    if not produtos:
+        return jsonify({"erro": "Não existem dados suficientes para gerar o PDF"}), 400
+
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4))
+    elementos = []
+    estilos = getSampleStyleSheet()
+
+
+    elementos.append(Paragraph("Relatório de Produtos", estilos["Title"]))
+    elementos.append(Spacer(1, 15))
+
+
+    dados_tabela = [["Nome do Produto", "Categoria", "Valor"]]
+    for item in produtos:
+        dados_tabela.append([
+            str(item.get("nome_produto", "Não informado")),
+            str(item.get("categoria", "Não informado")),
+            str(item.get("valor", "Não informado"))
+        ])
+
+    tabela = Table(dados_tabela, colWidths=[300, 250, 150])
+    tabela.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1f2937")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#ffffff")),
+        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 8),
+        ("BACKGROUND", (0, 1), (-1, -1), colors.HexColor("#ffffff")),
+        ("GRID", (0, 0), (-1, -1), 1, colors.black),
+    ]))
+
+    elementos.append(tabela)
+    doc.build(elementos)
+    buffer.seek(0)
+
+    return send_file(
+        buffer,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name="relatorio_produtos.pdf"
     )
 
 if __name__ == "__main__":

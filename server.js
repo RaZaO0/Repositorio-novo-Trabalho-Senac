@@ -348,6 +348,29 @@ app.get("/api/graficos", requerLogin, async (req, res) => {
         res.status(500).json({ erro: "Erro de comunicação com o Python" })
     }
 })
+
+app.get("/api/pdf", requerLogin, async (req, res) => {
+    try {
+        const [produtos] = await configBanco.execute("SELECT nome_produto, categoria, valor FROM Produtos");
+        const resposta = await fetch("http://127.0.0.1:5001/pdf", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ produtos })
+        });
+
+        if (!resposta.ok) {
+            throw new Error("O Python não conseguiu gerar o PDF");
+        }
+
+        const pdfBuffer = Buffer.from(await resposta.arrayBuffer());
+        res.setHeader("Content-Type", "application/pdf");
+        res.setHeader("Content-Disposition", "attachment; filename=relatorio_produtos.pdf");
+        res.send(pdfBuffer);
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json({ erro: "Erro de comunicação com o Python para gerar o PDF" });
+    }
+});
  
 app.use(express.static("public"));
  
