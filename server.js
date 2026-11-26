@@ -138,6 +138,52 @@ app.post("/api/auth/login", limiteLogin, async (req, res) => {
         res.status(500).json({erro: "Erro no login."})
     }
 })
+
+
+app.post("/contato", async (req, res) => {
+    try {
+        const { nome, email, assunto, mensagem } = req.body;
+
+        if (!nome || !email || !assunto || !mensagem) {
+            return res.status(400).json({
+                erro: "Preencha todos os campos."
+            });
+        }
+
+        await configBanco.execute(
+            "INSERT INTO contato (nome, email, assunto, mensagem) VALUES (?, ?, ?, ?)",
+            [nome, email, assunto, mensagem]
+        );
+
+        res.status(201).json({
+            mensagem: "Mensagem enviada com sucesso!"
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        res.status(500).json({
+            erro: "Erro ao enviar mensagem."
+        });
+    }
+});
+
+app.get("/api/contatos", requerLogin, async (req, res) => {
+    try {
+        const [contatos] = await configBanco.execute(
+            "select * from contato order by id_contato desc"
+        );
+
+        res.json(contatos);
+
+    } catch (erro) {
+        console.error(erro);
+
+        res.status(500).json({
+            erro: "Erro ao buscar mensagens."
+        });
+    }
+});
  
  
 //isaque

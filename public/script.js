@@ -173,6 +173,57 @@ async function carregarProdutos() {
 
 carregarProdutos();
 
+async function carregarMensagens() {
+    const lista = document.getElementById("listaMensagens");
+
+    if (!lista) return;
+
+    try {
+        const resposta = await fetch("/api/contatos");
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar mensagens.");
+        }
+
+        const contatos = await resposta.json();
+
+        lista.innerHTML = "";
+
+        if (contatos.length === 0) {
+            lista.textContent = "Nenhuma mensagem recebida.";
+            return;
+        }
+
+        contatos.forEach((contato) => {
+            const caixa = document.createElement("div");
+            caixa.className = "caixa-mensagem";
+
+            const nome = document.createElement("h3");
+            nome.textContent = contato.nome;
+
+            const email = document.createElement("p");
+            email.textContent = "E-mail: " + contato.email;
+
+            const assunto = document.createElement("p");
+            assunto.textContent = "Assunto: " + contato.assunto;
+
+            const mensagem = document.createElement("p");
+            mensagem.textContent = "Mensagem: " + contato.mensagem;
+
+            caixa.appendChild(nome);
+            caixa.appendChild(email);
+            caixa.appendChild(assunto);
+            caixa.appendChild(mensagem);
+
+            lista.appendChild(caixa);
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        lista.textContent = "Erro ao carregar mensagens.";
+    }
+}
+
 
 const formProdutos = document.getElementById("formProdutos");
 
@@ -325,8 +376,47 @@ async function iniciarPainel() {
 
     if (window.location.pathname === "/painel.html") {
       await mostrarQuantidadeProdutos();
+      await carregarMensagens();
     }
   }
 }
 
 iniciarPainel();
+
+
+const formContato = document.getElementById("form-contato");
+
+formContato.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const nomeContato = document.getElementById("nomeContato").value;
+  const emailContato = document.getElementById("emailContato").value;
+  const assuntoContato = document.getElementById("assuntoContato").value;
+  const mensagemContato = document.getElementById("mensagemContato").value;
+
+  const dados = {
+    "nome": nomeContato,
+    "email": emailContato,
+    "assunto": assuntoContato,
+    "mensagem": mensagemContato
+  }
+
+  try {
+    const resposta = await fetch("/contato", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(dados)
+    })
+
+      const resultado = await resposta.json();
+      if (!resposta.ok) {
+          throw new Error(resultado.erro)
+      }
+      alert(resultado.mensagem)
+      formContato.reset();
+  } catch(erro) {
+         console.log(erro)
+         alert(erro.message)
+    }
+
+})

@@ -1,59 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Painel Adm</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="login.css" />
 </head>
 
 <body>
+
     <div class="container-painel">
 
-    <section id="PainelAdmin">
-        <form id="formProdutos" class="flex flex-col gap-4">
+        <section id="PainelAdmin">
 
-            <h1>Painel Adm</h1>
+            <form id="formProdutos">
 
-            <label for="nome">Digite o nome do produto:</label>
-            <input type="text" id="nome" name="nome" required>
+                <h1>Painel Administrativo</h1>
 
-            <label for="categoria">Digite a categoria do produto:</label>
-            <input type="text" id="categoria" name="categoria" required>
+                <h2>Cadastrar produto</h2>
 
-            <label for="preco">Digite o valor:</label>
-            <input type="number" id="preco" name="preco" required>
+                <label for="nome">Nome do produto:</label>
+                <input type="text" id="nome" name="nome" required />
 
-            <label>Imagem do produto:</label>
-            <input type="file" id="imagem" name="imagem" accept="image/*" required>
+                <label for="categoria">Categoria:</label>
+                <input type="text" id="categoria" name="categoria" required />
 
-            <button type="submit" class="button">Cadastrar Produto</button>
+                <label for="preco">Valor:</label>
+                <input type="number" id="preco" name="preco" required />
 
-            <a href="index.html">
-                <p id="botaoSair">Sair</p>
-            </a>
+                <label for="imagem">Imagem do produto:</label>
+                <input type="file" id="imagem" name="imagem"
+                    accept="image/*" required />
 
-            <h2>Produtos cadastrados</h2>
-            <p id="quantidadeProdutos">Carregando...</p>
+                <button type="submit" class="button">
+                    Cadastrar Produto
+                </button>
 
-        </form>
-    </section>
+                <div class="informacoes-produtos">
+                    <h2>Produtos cadastrados</h2>
+                    <p id="quantidadeProdutos">Carregando...</p>
+                </div>
 
-    <section class="painel-graficos">
-        <h2>Gráficos de produtos</h2>
+                <a href="index.html">
+                    <p id="botaoSair">Sair</p>
+                </a>
 
-        <img id="graficos" alt="Gráficos dos produtos">
+            </form>
 
-        <button type="button" id="botaoGraficos" class="button">
-            Gerar gráficos
-        </button>
-    </section>
+        </section>
 
-</div>
+        <section class="painel-graficos">
+
+            <h2>Gráficos de produtos</h2>
+
+            <div class="conteudo-graficos">
+                <img id="graficos" alt="Gráficos dos produtos" />
+            </div>
+
+            <button type="button" id="botaoGraficos" class="button">
+                Gerar gráficos
+            </button>
+
+        </section>
+
+        <section class="painel-mensagens">
+
+            <h2>Mensagens recebidas</h2>
+
+            <div id="listaMensagens">
+                <p>Carregando mensagens...</p>
+            </div>
+
+        </section>
+
+    </div>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="script.js"></script>
-</body>
 
+</body>
 </html>
