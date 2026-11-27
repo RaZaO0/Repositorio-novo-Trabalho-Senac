@@ -1,32 +1,35 @@
-  <!DOCTYPE html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
+    <title>cadastro</title>
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
 
     <form id="form-cadastro">
 
-        <h1 class="text-[35px] text-center text-aliceblue mb-[30px] font-[Verdana,Geneva,Tahoma,sans-serif]">Cadastro</h1>
+        <h1 class="text-[35px] text-center text-aliceblue mb-[30px] font-[Verdana,Geneva,Tahoma,sans-serif]">cadastro</h1>
 
-        <label for="email" class="block text-[14px] text-[rgba(233,233,233,0.75)] mb-2">E-mail:</label>
-        <input type="email" id="email" name="email" class="w-full bg-[rgb(19,19,19)] text-[rgb(219,219,219)] border border-white/10 rounded-[10px] mb-5 px-[15px] py-[13px]" required>
+        <label for="nome">nome:</label>
+        <input type="text" id="nome" name="nome" required>
 
-        <label for="senha" class="block text-[14px] text-[rgba(233,233,233,0.75)] mb-2">Senha:</label>
-        <input type="password" id="senha" name="senha" class="w-full bg-[rgb(19,19,19)] text-[rgb(219,219,219)] border border-white/10 rounded-[10px] mb-5 px-[15px] py-[13px]" required>
+        <label for="email">e-mail:</label>
+        <input type="email" id="email" name="email" required>
 
-        <label for="confirmacao-senha" class="block text-[14px] text-[rgba(233,233,233,0.75)] mb-2">Confirme sua Senha:</label>
-        <input type="password" id="confirme-senha" name="senha" class="w-full bg-[rgb(19,19,19)] text-[rgb(219,219,219)] border border-white/10 rounded-[10px] mb-5 px-[15px] py-[13px]" required>
+        <label for="senha">senha:</label>
+        <input type="password" id="senha" name="senha" required>
 
-        <button type="submit" class="button">Cadastrar-se</button>
+        <label for="confirme-senha">confirme sua senha:</label>
+        <input type="password" id="confirme-senha" name="confirme-senha" required>
 
-        <a href="index.html"><p>Sair</p></a>
+        <button type="submit" class="button">cadastrar-se</button>
+
+        <a href="index.html"><p>sair</p></a>
+
     </form>
-
-    </section>
 
     <script src="cadastro.js"></script>
 </body>

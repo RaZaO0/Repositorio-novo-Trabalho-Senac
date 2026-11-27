@@ -1,35 +1,39 @@
-const formCadastro = document.getElementById("form-cadastro")
+
+const formCadastro = document.getElementById("form-cadastro");
 
 formCadastro.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const email = document.getElementById("email").value;
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
     const senha = document.getElementById("senha").value;
     const confirma_senha = document.getElementById("confirme-senha").value;
 
     const dados = {
+        nome: nome,
         email: email,
         senha: senha,
         confirma_senha: confirma_senha
-    }
+    };
 
     try {
-        const resposta = await fetch("/cadastro", {
+        const resposta = await fetch("/api/usuarios/cadastro", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(dados)
-        })
+        });
 
-        const resultado = await resposta.json()
-        if(!resposta.ok) {
-            throw new Error(resultado.erro)
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(resultado.erro);
         }
 
-        alert("Cadastro realizado com sucesso!")
+        alert("cadastro realizado com sucesso!");
         formCadastro.reset();
-    }catch(erro) {
-        alert(erro.message)
+        window.location.href = "index.html";
+
+    } catch (erro) {
+        alert(erro.message);
     }
-})
-
-
+});

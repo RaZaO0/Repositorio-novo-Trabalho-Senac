@@ -1,3 +1,11 @@
+:root {
+    --fundo: #f5f3ef;
+    --branco: #ffffff;
+    --texto: #292929;
+    --cinza: #77736e;
+    --borda: #e6e2dc;
+    --destaque: #8c0000;
+}
 
 * {
     margin: 0;
@@ -6,13 +14,11 @@
 }
 
 body {
-    background: linear-gradient(180deg, rgb(7, 7, 7) 0%, rgb(17, 17, 17) 25%,rgb(17, 17, 17) 100%);
-    color: rgb(219, 219, 219);
+    background: var(--fundo);
+    color: var(--texto);
     min-height: 100vh;
     font-family: "Inter", sans-serif;
 }
-
-
 
 .container-painel {
     width: 90%;
@@ -24,32 +30,29 @@ body {
     align-items: start;
 }
 
-
-
 #PainelAdmin {
     width: 100%;
     padding: 25px;
-
-    background: rgb(28, 28, 28);
-    border: 1px solid #383838;
+    background: var(--branco);
+    border: 1px solid var(--borda);
     border-radius: 12px;
 }
 
 #PainelAdmin h1 {
-    color: white;
+    color: var(--texto);
     margin-bottom: 25px;
     font-size: 25px;
 }
 
 #PainelAdmin h2 {
-    color: white;
+    color: var(--texto);
     margin-bottom: 20px;
     font-size: 18px;
 }
 
 label {
     display: block;
-    color: rgb(200, 200, 200);
+    color: var(--cinza);
     font-size: 14px;
     margin-bottom: 5px;
 }
@@ -58,9 +61,9 @@ input, select {
     width: 100%;
     padding: 13px 15px;
     margin-bottom: 18px;
-    background: rgb(19, 19, 19);
-    color: rgb(230, 230, 230);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
     border-radius: 8px;
     outline: none;
     font-size: 14px;
@@ -68,44 +71,37 @@ input, select {
 }
 
 input:focus, select:focus {
-    border-color: rgb(150, 150, 150);
-    background: rgb(25, 25, 25);
+    border-color: var(--destaque);
+    background: var(--branco);
 }
 
 input::placeholder {
-    color: rgb(120, 120, 120);
+    color: var(--cinza);
 }
-
-
 
 .button {
     width: 100%;
-    background: linear-gradient( 70deg, rgb(19, 19, 19), rgb(46, 46, 46));
-    border: 1px solid rgba(255, 255, 255, 0.068);
-    color: aliceblue;
+    background: var(--texto);
+    border: 1px solid var(--texto);
+    color: var(--branco);
     font-size: 15px;
     padding: 13px;
-    border-radius: 10px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: 0.5s;
+    transition: 0.3s;
     margin-top: 15px;
 }
 
 .button:hover {
-    background: linear-gradient(70deg, rgb(58, 58, 58), rgb(107, 107, 107));
-
-    border: 1px solid rgba(255, 255, 255, 0.253);
-    box-shadow: 5px 5px 10px rgb(40, 40, 40);
+    background: var(--destaque);
+    border-color: var(--destaque);
 }
-
-
 
 .informacoes-produtos {
     margin-top: 30px;
     padding: 15px;
-
-    background: rgb(19, 19, 19);
-    border: 1px solid #383838;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
     border-radius: 8px;
 }
 
@@ -115,39 +111,36 @@ input::placeholder {
 
 #quantidadeProdutos {
     font-size: 25px;
-    color: white;
+    color: var(--texto);
 }
-
-
 
 #PainelAdmin a {
     display: block;
     text-decoration: none;
-    color: rgba(233, 233, 233, 0.55);
+    color: var(--cinza);
     text-align: center;
     margin-top: 20px;
     padding: 10px;
     border-radius: 10px;
-    transition: 0.5s;
+    transition: 0.3s;
 }
 
 #PainelAdmin a:hover {
-    color: rgb(231, 231, 231);
-    background: rgba(70, 70, 70, 0.1);
+    color: var(--texto);
+    background: var(--fundo);
 }
-
 
 .painel-graficos {
     width: 100%;
     min-height: 350px;
     padding: 25px;
-    background: rgb(28, 28, 28);
-    border: 1px solid #383838;
+    background: var(--branco);
+    border: 1px solid var(--borda);
     border-radius: 12px;
 }
 
 .painel-graficos h2 {
-    color: white;
+    color: var(--texto);
     margin-bottom: 20px;
     font-size: 22px;
 }
@@ -155,7 +148,6 @@ input::placeholder {
 .conteudo-graficos {
     width: 100%;
     min-height: 250px;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -169,19 +161,17 @@ input::placeholder {
     margin: 10px auto;
 }
 
-
-
 .painel-mensagens {
     grid-column: 1 / 3;
     width: 100%;
     padding: 25px;
-    background: rgb(28, 28, 28);
-    border: 1px solid #383838;
+    background: var(--branco);
+    border: 1px solid var(--borda);
     border-radius: 12px;
 }
 
 .painel-mensagens h2 {
-    color: white;
+    color: var(--texto);
     font-size: 22px;
     margin-bottom: 20px;
 }
@@ -193,21 +183,21 @@ input::placeholder {
 }
 
 .caixa-mensagem {
-    background-color: rgb(19, 19, 19);
+    background: var(--fundo);
     padding: 20px;
     border-radius: 8px;
-    border: 1px solid #383838;
+    border: 1px solid var(--borda);
     overflow-wrap: anywhere;
 }
 
 .caixa-mensagem h3 {
-    color: white;
+    color: var(--texto);
     font-size: 17px;
     margin-bottom: 12px;
 }
 
 .caixa-mensagem p {
-    color: rgb(190, 190, 190);
+    color: var(--cinza);
     margin-bottom: 8px;
     font-size: 14px;
     line-height: 1.5;
@@ -217,76 +207,86 @@ input::placeholder {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: "Inter", sans-serif;
 }
 
 body {
-    background-color: black;
-    color: white;
-    height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 #caixa-login {
-    background-color: #1a1a1a;
+    background: var(--branco);
     width: 350px;
     padding: 30px;
-    border-radius: 8px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
 }
 
 h1 {
+    color: var(--texto);
     text-align: center;
     margin-bottom: 30px;
 }
 
 label {
+    color: var(--cinza);
     margin-bottom: 8px;
+    font-size: 14px;
 }
 
 input {
+    width: 100%;
     padding: 12px;
     margin-bottom: 20px;
-    border: 1px solid #555;
-    border-radius: 5px;
-    background-color: #333;
-    color: white;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--fundo);
+    color: var(--texto);
     outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--destaque);
+    background: var(--branco);
 }
 
 button {
     padding: 12px;
-    background-color: white;
-    color: black;
+    background: var(--texto);
+    color: var(--branco);
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
     margin-bottom: 20px;
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #ccc;
+    background: var(--destaque);
 }
 
 a {
-    color: white;
+    color: var(--texto);
     text-align: center;
     margin-bottom: 15px;
     font-size: 13px;
 }
 
 .sair {
-    color: #aaa;
+    color: var(--cinza);
     text-decoration: none;
 }
 
-
 @media (max-width: 850px) {
-
     .container-painel {
         grid-template-columns: 1fr;
         max-width: 600px;
@@ -299,11 +299,9 @@ a {
     #listaMensagens {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media (max-width: 500px) {
-
     .container-painel {
         width: 95%;
         margin: 20px auto;
@@ -314,5 +312,4 @@ a {
     .painel-mensagens {
         padding: 18px;
     }
-
 }

@@ -106,12 +106,114 @@ app.post("/cadastro", async (req, res) => {
     const usuarioNovo = await criarUsuario(email, senhaHash)
     res.status(201).json({usuarioNovo})
 })
+
+
+app.post("/api/usuarios/cadastro", async (req, res) => {
+    try {
+        const nome = typeof req.body?.nome === "string" ? req.body.nome.trim() : "";
+        const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+        const senha = typeof req.body?.senha === "string" ? req.body.senha : "";
+        const confirmarSenha = typeof req.body?.confirma_senha === "string" ? req.body.confirma_senha : "";
+
+        if (!nome || !email || !senha || !confirmarSenha) {
+            return res.status(400).json({ erro: "preencha todos os campos." });
+        }
+        if (senha !== confirmarSenha) {
+            return res.status(400).json({ erro: "as senhas não coincidem." });
+        }
+        if (nome.length > 100 || email.length > 100) {
+            return res.status(400).json({ erro: "nome ou e-mail inválido." });
+        }
+        if (senha.length < 8 || senha.length > 72) {
+            return res.status(400).json({ erro: "a senha deve ter entre 8 e 72 caracteres." });
+        }
+
+        const verificaEmail = await buscarEmailCliente(email);
+
+        if (verificaEmail) {
+            return res.status(409).json({ erro: "este e-mail já está cadastrado." });
+        }
+        const senhaHash = await bcrypt.hash(senha, 10);
+        const usuarioNovo = await criarUsuarioCliente(nome, email, senhaHash);
+
+        res.status(201).json({
+            mensagem: "cadastro realizado com sucesso!",
+            usuarioNovo
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        res.status(500).json({ erro: "erro ao realizar cadastro." });
+    }
+});
+
+
+async function criarUsuarioCliente(nome, email, senhaHash) {
+    const [resultado] = await configBanco.execute(
+        "insert into usuarios (nome, email, senha) values (?, ?, ?)",
+        [nome, email, senhaHash]
+    );
+
+    return {
+        id_usuario: resultado.insertId,
+        nome: nome,
+        email: email
+    };
+}
+
+async function buscarEmailCliente(email) {
+    const [dadosEmail] = await configBanco.execute(
+        "select * from usuarios where email = ?",
+        [email]
+    );
+
+    return dadosEmail[0];
+}
  
 const limiteLogin = rateLimit({
     windowMs: 900000,
     limit: 5,
     message: { error: "Tentativas excedidas. Aguarde 15 minutos."}
 })
+
+app.post("/api/usuarios/login", limiteLogin, async (req, res) => {
+    try {
+        const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+        const senha = typeof req.body?.senha === "string" ? req.body.senha : "";
+        const usuarioNovo = await buscarEmailCliente(email);
+
+        if (!usuarioNovo) {
+            return res.status(401).json({ erro: "email ou senha inválidos." });
+        }
+
+        const senhaCorreta = await bcrypt.compare(senha, usuarioNovo.senha);
+
+        if (!senhaCorreta) {
+            return res.status(401).json({ erro: "email ou senha inválidos." });
+        }
+
+        const token = jwt.sign(
+            { sub: String(usuarioNovo.id_usuario) },
+            process.env.JWT_SECRET,
+            { expiresIn: `${TEMPO_SESSAO}m` }
+        );
+
+        res.cookie("token_cliente", token, opcoesCookies);
+
+        res.json({
+            mensagem: "login realizado com sucesso!",
+            usuario: {
+                id: usuarioNovo.id_usuario,
+                nome: usuarioNovo.nome,
+                email: usuarioNovo.email
+            }
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        res.status(500).json({ erro: "erro ao realizar login." });
+    }
+});
  
 app.post("/api/auth/login", limiteLogin, async (req, res) => {
     try {
