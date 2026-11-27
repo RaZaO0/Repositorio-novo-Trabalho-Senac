@@ -31,11 +31,10 @@ p {
 
 a {
     text-decoration: none;
-    color: var(--texto);
-    margin-bottom: 10px;
+    color:black;
     border-radius: 10px;
     padding: 10px;
-    font-size: 20px;
+    font-size: 25px;
     transition: 0.3s;
 }
 
@@ -55,7 +54,7 @@ footer {
 }
 
 footer p {
-    font-size: 13px;
+    font-size: 15px;
 }
 
 
@@ -89,13 +88,14 @@ footer p {
 #navbar {
     width: 90%;
     margin: 0 5%;
+    margin-top: 10px;
     height: 70px;
     padding: 0 35px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.834);
     border: 1px solid var(--borda);
     border-radius: 0 0 15px 15px;
     position: fixed;
@@ -131,6 +131,52 @@ footer p {
     background: rgba(181, 155, 123, 0.12);
 }
 
+
+.logo {
+    margin-right: auto;
+}
+
+.logo h3 {
+    font-size: 24px;
+    color: var(--texto);
+}
+
+.logo p {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.links-navbar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#navbar .links-navbar a {
+    font-size: 18px;
+    padding: 10px;
+    color: var(--texto);
+}
+
+#navbar .links-navbar a:hover {
+    color: var(--destaque);
+    background: var(--fundo);
+}
+
+.logo {
+    margin-right: auto;
+}
+
+.logo h3 {
+    color: var(--texto);
+    margin: 0;
+}
+
+.logo p {
+    margin: 0;
+    font-size: 12px;
+}
+
 .menu-mobile {
     display: none;
     width: 45px;
@@ -160,37 +206,6 @@ footer p {
     align-items: center;
     gap: 5px;
 }
-
-
-
-#caixa-filtros {
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.botao-filtro,
-#botao-filtro {
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    color: var(--texto);
-    font-size: 14px;
-    padding: 10px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-    text-align: left;
-    max-width: 150px;
-}
-
-.botao-filtro:hover,
-#botao-filtro:hover {
-    background: var(--destaque);
-    color: var(--branco);
-    border-color: var(--destaque);
-}
-
 
 
 .subtitulo {
@@ -239,14 +254,6 @@ footer p {
     object-fit: cover;
 }
 
-#filtro-caixa-principal {
-    padding: 20px;
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-}
-
-
 
 #inicio {
     min-height: 75vh;
@@ -257,7 +264,7 @@ footer p {
 }
 
 .pequeno {
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 4px;
     margin-bottom: 30px;
     color: var(--destaque);
@@ -273,7 +280,7 @@ footer p {
 
 .descricao {
     max-width: 500px;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 #contato {
@@ -327,7 +334,7 @@ footer p {
 #form-contato input,
 #form-contato textarea {
     width: 100%;
-    padding: 13px;
+    padding: 15px;
     background: var(--fundo);
     color: var(--texto);
     border: 1px solid var(--borda);
@@ -383,7 +390,7 @@ footer p {
 }
 
 #final p {
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 4px;
     margin-bottom: 25px;
 }
@@ -413,7 +420,7 @@ footer p {
 }
 
 .introducao-sobre h3 {
-    font-size: 18px;
+    font-size: 20px;
     letter-spacing: 4px;
     margin-bottom: 30px;
 }
@@ -509,6 +516,79 @@ footer p {
 }
 
 
+.secao-categoria {
+    padding: 40px 0;
+    scroll-margin-top: 100px;
+}
+
+.secao-categoria h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: var(--texto);
+}
+
+.produtos-categoria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.caixa-produto {
+    overflow: hidden;
+}
+
+.fotos {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+}
+
+
+#filtro-caixa-principal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px auto;
+    padding: 12px;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.filtro {
+    padding: 12px 22px;
+    background: transparent;
+    color: var(--cinza);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.filtro:hover,
+.filtro.ativo {
+    color: var(--destaque);
+}
+
+.secao-categoria {
+    padding: 40px 0;
+}
+
+.secao-categoria h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: var(--texto);
+}
+
+@media (max-width: 800px) {
+    .produtos-categoria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
 @media (max-width: 700px) {
     #header {
@@ -581,7 +661,7 @@ footer p {
     }
 
     #resp p {
-        font-size: 13px;
+        font-size: 15px;
         max-width: 300px;
         margin: 20px auto;
     }
@@ -691,130 +771,129 @@ footer p {
 }
 
 
+
 #login-usuario {
     width: 90%;
     max-width: 420px;
     margin: 100px auto;
-    padding: 40px;
+    padding: 35px;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(150deg, rgba(40, 0, 0, 0.5), rgba(0, 0, 0, 0.85) );
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 15px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-    box-sizing: border-box;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-
+#login-usuario:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
 
 #login-usuario .logo {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 #login-usuario .logo h2 {
-    color: white;
+    color: var(--texto);
     font-size: 32px;
     margin: 0;
 }
 
 #login-usuario .logo p {
-    color: #aaa;
+    color: var(--cinza);
     font-size: 12px;
     letter-spacing: 5px;
     margin: 0;
 }
 
-
-
 #login-usuario h1 {
-    color: aliceblue;
+    color: var(--texto);
     font-size: 25px;
     text-align: center;
     margin-bottom: 10px;
 }
 
 #login-usuario .subtitulo {
-    color: rgba(172, 172, 172, 0.76);
-    font-size: 13px;
+    color: var(--cinza);
+    font-size: 15px;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
-
-
 #login-usuario label {
-    color: rgba(233, 233, 233, 0.85);
+    color: var(--cinza);
     font-size: 14px;
     margin-bottom: 8px;
 }
 
 #login-usuario input {
     width: 100%;
-    padding: 13px;
-    background: rgb(19, 19, 19);
-    color: rgb(219, 219, 219);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    padding: 14px;
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
     font-size: 14px;
     outline: none;
     margin-bottom: 20px;
-    box-sizing: border-box;
-    transition: 0.4s;
+    transition: 0.3s;
+}
+
+#login-usuario input::placeholder {
+    color: var(--cinza);
 }
 
 #login-usuario input:focus {
-    border-color: rgba(255, 255, 255, 0.4);
-    background: rgb(27, 27, 27);
+    border-color: var(--destaque);
+    background: var(--branco);
 }
-
-
 
 #login-usuario button {
     padding: 14px;
-    background: linear-gradient( 70deg, rgb(70, 0, 0), rgb(121, 0, 0) );
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+    background: var(--texto);
+    color: var(--branco);
+    border: 1px solid var(--texto);
+    border-radius: 8px;
     font-size: 15px;
     cursor: pointer;
-    transition: 0.4s;
+    transition: 0.3s;
 }
 
 #login-usuario button:hover {
-    background: linear-gradient(70deg, rgb(100, 0, 0), rgb(160, 0, 0));
-    box-shadow: 0 0 15px rgba(121, 0, 0, 0.4);
+    background: var(--destaque);
+    border-color: var(--destaque);
 }
 
-
-
 #login-usuario .cadastro {
-    color: #aaa;
+    color: var(--cinza);
     font-size: 12px;
     text-align: center;
     margin-top: 25px;
+    margin-bottom: 10px;
 }
 
 #login-usuario .cadastro a {
-    color: white;
+    color: var(--destaque);
     font-size: 12px;
     padding: 0;
 }
 
 #login-usuario .voltar {
-    color: #888;
-    font-size: 13px;
+    color: var(--cinza);
+    font-size: 14px;
     text-align: center;
-    margin-top: 15px;
+    margin-top: 10px;
 }
 
 #login-usuario .voltar:hover {
-    color: white;
+    color: var(--destaque);
+    background: transparent;
 }
 
-
 @media (max-width: 500px) {
-
     #login-usuario {
         width: 92%;
         padding: 30px 22px;
@@ -824,5 +903,4 @@ footer p {
     #login-usuario h1 {
         font-size: 22px;
     }
-
 }

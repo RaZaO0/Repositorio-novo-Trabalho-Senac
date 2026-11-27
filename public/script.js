@@ -118,41 +118,60 @@ class Gerenciador {
     localStorage.setItem("produtos", JSON.stringify(this.produtos));
   }
 
+  
+
   exibir() {
-    if (!listaProdutos) {
-      return;
-    }
+      const categorias = {
+          "Camisetas": "lista-camisetas",
+          "Calças": "lista-calcas",
+          "Blusas": "lista-blusas",
+          "Moletons": "lista-moletons",
+          "Jaquetas": "lista-jaquetas"
+      };
 
-    listaProdutos.innerHTML = "";
+      Object.values(categorias).forEach((id) => {
+          const elemento = document.getElementById(id);
 
-    for (let i = 0; i < this.produtos.length; i++) {
-      const produto = this.produtos[i];
+          if (elemento) {
+              elemento.innerHTML = "";
+          }
+      });
 
-      listaProdutos.innerHTML += `
-            <div class="caixa-produto" data-preco="${produto.preco}">
+      for (let i = 0; i < this.produtos.length; i++) {
+          const produto = this.produtos[i];
 
-                <div>
-                    <img src="${produto.imagem}" alt="${produto.imagem}" class="fotos">
-                </div>
+          const categoria = categorias[produto.categoria];
+          const lista = document.getElementById(categoria);
 
-                <div class="caixa-nome-preço">
-                    <h4 class="nome-produto">
-                        ${produto.nome_produto}
-                    </h4>
+          if (!lista) continue;
 
-                    <h4 class="preco-produto">
-                        R$ ${Number(produto.valor).toFixed(2)}
-                    </h4>
-                </div>
+          lista.innerHTML += `
+              <div class="caixa-produto" data-preco="${produto.valor}">
 
-                <p class="texto-informativo">
-                    ${produto.categoria}
-                </p>
+                  <div>
+                      <img src="${produto.imagem}" alt="${produto.nome_produto}"  class="fotos">
+                  </div>
 
-            </div>
-        `;
-    }
+                  <div class="caixa-nome-preço">
+                      <h4 class="nome-produto">
+                          ${produto.nome_produto}
+                      </h4>
+
+                      <h4 class="preco-produto">
+                          R$ ${Number(produto.valor).toFixed(2)}
+                      </h4>
+                  </div>
+
+                  <p class="texto-informativo">
+                      ${produto.categoria}
+                  </p>
+
+              </div>
+          `;
+      }
   }
+
+
 }
 
 const objetoGerenciador = new Gerenciador();
@@ -274,37 +293,6 @@ if (caixaLogin && painelAdm) {
   });
 }
 
-const botaoFiltro = document.getElementById("botao-filtro");
-const caixaFiltros = document.getElementById("caixa-filtros");
-
-if (botaoFiltro && caixaFiltros) {
-  botaoFiltro.addEventListener("click", () => {
-    if (caixaFiltros.style.display === "flex") {
-      caixaFiltros.style.display = "none";
-    } else {
-      caixaFiltros.style.display = "flex";
-    }
-  });
-}
-
-document.querySelectorAll(".botao-filtro").forEach((botao) => {
-  botao.addEventListener("click", () => {
-    const precoMax = botao.dataset.preco;
-    const produtos = document.querySelectorAll(".caixa-produto");
-
-    produtos.forEach((produto) => {
-      const preco = Number(produto.dataset.preco);
-
-      if (precoMax === "todos" || preco <= Number(precoMax)) {
-        produto.style.display = "";
-      } else {
-        produto.style.display = "none";
-      }
-    });
-
-    caixaFiltros.style.display = "none";
-  });
-});
 
 function abrirMenu() {
   const menu = document.querySelector(".links-navbar");
@@ -393,37 +381,72 @@ iniciarPainel();
 
 const formContato = document.getElementById("form-contato");
 
-formContato.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (formContato) {
+    formContato.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-  const nomeContato = document.getElementById("nomeContato").value;
-  const emailContato = document.getElementById("emailContato").value;
-  const assuntoContato = document.getElementById("assuntoContato").value;
-  const mensagemContato = document.getElementById("mensagemContato").value;
+        const nomeContato = document.getElementById("nomeContato").value;
+        const emailContato = document.getElementById("emailContato").value;
+        const assuntoContato = document.getElementById("assuntoContato").value;
+        const mensagemContato = document.getElementById("mensagemContato").value;
 
-  const dados = {
-    "nome": nomeContato,
-    "email": emailContato,
-    "assunto": assuntoContato,
-    "mensagem": mensagemContato
-  }
+        const dados = {
+            nome: nomeContato,
+            email: emailContato,
+            assunto: assuntoContato,
+            mensagem: mensagemContato
+        };
 
-  try {
-    const resposta = await fetch("/contato", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(dados)
-    })
+        try {
+            const resposta = await fetch("/contato", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
 
-      const resultado = await resposta.json();
-      if (!resposta.ok) {
-          throw new Error(resultado.erro)
-      }
-      alert(resultado.mensagem)
-      formContato.reset();
-  } catch(erro) {
-         console.log(erro)
-         alert(erro.message)
-    }
+            const resultado = await resposta.json();
 
-})
+            if (!resposta.ok) {
+                throw new Error(resultado.erro);
+            }
+
+            alert(resultado.mensagem);
+            formContato.reset();
+
+        } catch (erro) {
+            console.log(erro);
+            alert(erro.message);
+        }
+    });
+}
+
+
+
+const botoesFiltro = document.querySelectorAll(".filtro");
+const secoesCategoria = document.querySelectorAll(".secao-categoria");
+
+botoesFiltro.forEach((botao) => {
+
+    botao.addEventListener("click", () => {
+
+        const categoria = botao.dataset.categoria;
+
+        botoesFiltro.forEach((item) => {
+            item.classList.remove("ativo");
+        });
+
+        botao.classList.add("ativo");
+
+        secoesCategoria.forEach((secao) => {
+
+            if (categoria === "todos" || secao.id === categoria) {
+                secao.style.display = "block";
+            } else {
+                secao.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
