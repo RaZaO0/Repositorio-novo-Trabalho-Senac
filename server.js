@@ -45,9 +45,11 @@ const configBanco = mysql.createPool({
     user: process.env.DB_USER,
     port: Number(process.env.DB_PORT),
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    ssl: {
+        ca: process.env.DB_SSL_CA
+    }
 });
-
 
 //IMPORTANTE   'ALTER TABLE Produtos ADD imagem VARCHAR(255);'   preciso utilizar isso no banco de dados
  
