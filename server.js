@@ -574,7 +574,7 @@ app.get("/painel.html", requerLogin, (req, res) => {
 app.get("/api/graficos", requerLogin, async (req, res) => {
     try {
         const [produtos] = await configBanco.execute("SELECT nome_produto, categoria, valor FROM Produtos");
-        const resposta = await fetch("http://127.0.0.1:5001/graficos", {
+        const resposta = await fetch(`${process.env.PYTHON_API_URL}/graficos`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ produtos })
@@ -597,7 +597,7 @@ app.get("/api/graficos", requerLogin, async (req, res) => {
 app.get("/api/pdf", requerLogin, async (req, res) => {
     try {
         const [produtos] = await configBanco.execute("SELECT nome_produto, categoria, valor FROM Produtos");
-        const resposta = await fetch("http://127.0.0.1:5001/pdf", {
+        const resposta = await fetch(`${process.env.PYTHON_API_URL}/pdf`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ produtos })
