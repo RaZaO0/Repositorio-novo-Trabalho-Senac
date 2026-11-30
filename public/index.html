@@ -8,68 +8,56 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-
-    
+ 
+ 
+   
     <header id="header">
         <nav id="navbar">
-
+ 
             <div class="logo">
                 <h3>Gallery</h3>
                 <p>luxe</p>
             </div>
-
+ 
             <button class="menu-mobile" onclick="abrirMenu()">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-
+ 
             <div class="links-navbar">
-                
+               
                 <a href="index.html">Início</a>
-                <a href="#galeria">Galeria</a>
+                <a href="carrinho.html">Carrinho</a>
                 <a href="contato.html">Contato</a>
                 <a href="sobre.html">Sobre a Firma</a>
                 <a href="loginUsuarios.html">login</a>
                 <a href="cadastro.html">Cadastrar-se</a>
                 <a href="login.html">admin</a>
             </div>
-
+ 
         </nav>
-
-        <div id="resp">
-            <div id="caixa-texto-titulo-header">
-                <h1 id="titulo-inicial-branco">
-                    STREETWEAR <br>WITHOUT <br> LIMITS
-                </h1>
-
-                <p>roupas masculinas para quem transforma estilo em identidade</p>
-            </div>
-        </div>
+ 
+       
     </header>
-
-
-
-    <main> 
-
-        <section>
-            <div class="carrossel">
-                <button id="voltar"> < </button>
-                <img id="foto" src="imagensC/img1.png" alt="Foto do carrossel">
-                <button id="avancar"> > </button>
-            </div>
-        </section>
-
-        
+ 
+    <div id="resp">
+        <div id="caixa-texto-titulo-header">
+            <h1 id="titulo-inicial-branco">
+                STREETWEAR <br>WITHOUT <br> LIMITS.
+            </h1>
+            <p>roupas masculinas para quem transforma estilo em identidade</p>
+        </div>
+    </div>
+ 
+ 
+ 
+    <main>
+ 
+        <img id="banner" src="imagensC/banner-esportivo.png" alt="banner">
+ 
     <section id="galeria">
     
-        <div id="titulo-produtos">
-            <h2 class="subtitulo" data-aos="fade-left" data-aos-duration="1200">Gallery</h2>
-            <p data-aos="fade-right" data-aos-duration="1200">Peças de alta costura</p>
-        </div>
-    
-        
         <div id="filtro-caixa-principal">
             <button class="filtro ativo" data-categoria="todos">Todos</button>
             <button class="filtro" data-categoria="camisetas">Camisetas</button>
@@ -78,44 +66,45 @@
             <button class="filtro" data-categoria="moletons">Moletons</button>
             <button class="filtro" data-categoria="jaquetas">Jaquetas</button>
         </div>
-
-    
-        <div class="secao-categoria" id="camisetas">
-            <h2>Camisetas</h2>
-            <div class="produtos-categoria" id="lista-camisetas"></div>
+ 
+        <div id="parteprodutos">
+            <div class="secao-categoria" id="camisetas">
+                <h2>Camisetas</h2>
+                <div class="produtos-categoria" id="lista-camisetas"></div>
+            </div>
+   
+            <div class="secao-categoria" id="calcas">
+                <h2>Calças</h2>
+                <div class="produtos-categoria" id="lista-calcas"></div>
+            </div>
+       
+            <div class="secao-categoria" id="blusas">
+                <h2>Blusas</h2>
+                <div class="produtos-categoria" id="lista-blusas"></div>
+            </div>
+       
+            <div class="secao-categoria" id="moletons">
+                <h2>Moletons</h2>
+                <div class="produtos-categoria" id="lista-moletons"></div>
+            </div>
+       
+            <div class="secao-categoria" id="jaquetas">
+                <h2>Jaquetas</h2>
+                <div class="produtos-categoria" id="lista-jaquetas"></div>
+            </div>
         </div>
-    
-        <div class="secao-categoria" id="calcas">
-            <h2>Calças</h2>
-            <div class="produtos-categoria" id="lista-calcas"></div>
-        </div>
-    
-        <div class="secao-categoria" id="blusas">
-            <h2>Blusas</h2>
-            <div class="produtos-categoria" id="lista-blusas"></div>
-        </div>
-    
-        <div class="secao-categoria" id="moletons">
-            <h2>Moletons</h2>
-            <div class="produtos-categoria" id="lista-moletons"></div>
-        </div>
-    
-        <div class="secao-categoria" id="jaquetas">
-            <h2>Jaquetas</h2>
-            <div class="produtos-categoria" id="lista-jaquetas"></div>
-        </div>
-    
     </section>
-
+ 
     </main>
-
+ 
     <footer id="footer">
         <p>© 2026 Gallery Luxe</p>
     </footer>
-
+ 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
+ 

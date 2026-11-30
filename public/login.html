@@ -1,31 +1,39 @@
+ 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login Admin - Gallery Luxe</title>
     <link rel="stylesheet" href="login.css">
 </head>
-<body>
-    <form id="caixa-login">
-
-        <h1 class="text-[35px] text-center text-aliceblue mb-[30px] font-[Verdana,Geneva,Tahoma,sans-serif]">Login Admin</h1>
-
-        <label for="email" >E-mail:</label>
-        <input type="email" id="email" name="email"  required>
-
+<body class="pagina-formulario">
+ 
+    <form id="caixa-login" class="form-padrao">
+ 
+        <div class="logo">
+            <h2>Gallery</h2>
+            <p>luxe</p>
+        </div><br>
+ 
+        <h1>Area reservada para Admins</h1>
+ 
+        <p class="subtitulo">painel administrativo da Gallery Luxe.</p><br>
+ 
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+ 
         <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha"  required>
-
-        <button type="submit" class="button">Entrar</button>
-        <a href="cadastro.html">Ainda não possui uma conta? faça seu cadastro</a>
-
-        <a href="index.html">
-        <p>Sair</p>
-        </a>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+ 
+        <button type="submit" class="button">Entrar no painel</button>
+ 
+        <a href="cadastro.html">Ainda não possui uma conta? Faça seu cadastro</a>
+        <a href="index.html">Voltar para a loja</a>
+ 
     </form>
-
-    <script src="https://cdn.tailwindcss.com"></script>
+ 
     <script src="login.js"></script>
 </body>
 </html>
+ 

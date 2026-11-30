@@ -1,37 +1,52 @@
-
+ 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cadastro</title>
+    <title>Cadastro - Gallery Luxe</title>
     <link rel="stylesheet" href="login.css">
 </head>
-<body>
-
-    <section id="caixa-login"   ''>
-        <form id="form-cadastro">
-        
-            <h1 class="text-[35px] text-center text-aliceblue mb-[30px] font-[Verdana,Geneva,Tahoma,sans-serif]">cadastro</h1>
-        
-            <label for="nome">nome:</label>
-            <input type="text" id="nome" name="nome" required>
-        
-            <label for="email">e-mail:</label>
-            <input type="email" id="email" name="email" required>
-        
-            <label for="senha">senha:</label>
-            <input type="password" id="senha" name="senha" required>
-        
-            <label for="confirme-senha">confirme sua senha:</label>
-            <input type="password" id="confirme-senha" name="confirme-senha" required>
-        
-            <button type="submit" class="button">cadastrar-se</button>
-        
-            <a href="index.html"><p>sair</p></a>
-        
+<body class="pagina-formulario">
+ 
+    <section id="caixa-login" class="area-formulario">
+ 
+        <form id="form-cadastro" class="form-padrao">
+ 
+            <div class="logo">
+                <h2>Gallery</h2>
+                <p>luxe</p>
+            </div>
+            <br>
+ 
+            <h1>Crie sua conta</h1>
+ 
+            <p class="subtitulo">Cadastre-se para fazer parte da Gallery Luxe.</p><br>
+ 
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+ 
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+ 
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+ 
+            <label for="confirme-senha">Confirme sua senha:</label>
+            <input type="password" id="confirme-senha" name="confirme-senha" placeholder="Digite sua senha novamente" required>
+ 
+            <button type="submit" class="button">Criar minha conta</button>
+ 
+            <a href="login.html">Já possui uma conta? Entre aqui</a>
+ 
+            <a href="index.html">Voltar para a loja</a>
+ 
         </form>
+ 
     </section>
+ 
     <script src="cadastro.js"></script>
 </body>
 </html>
+ 
+ 
