@@ -11,6 +11,8 @@ import path from "path";
 // preciso utilizar 'npm install multer', ele salva
  
 const app = express();
+
+app.set("trust proxy", 1);
 const armazenamento = multer.diskStorage({
     destination: "public/uploads/",
 
@@ -618,10 +620,79 @@ app.get("/api/pdf", requerLogin, async (req, res) => {
         res.status(500).json({ erro: "Erro de comunicação com o Python para gerar o PDF" });
     }
 });
+
+
+async function criarTabelas() {
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS cadastro (
+            id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+            email VARCHAR(80) NOT NULL UNIQUE,
+            senha VARCHAR(255) NOT NULL
+        )
+    `);
+
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+            nome VARCHAR(100) NOT NULL,
+            email VARCHAR(100) NOT NULL UNIQUE,
+            senha VARCHAR(255) NOT NULL
+        )
+    `);
+
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS contato (
+            id_contato INT AUTO_INCREMENT PRIMARY KEY,
+            nome VARCHAR(100) NOT NULL,
+            email VARCHAR(100) NOT NULL,
+            assunto VARCHAR(150) NOT NULL,
+            mensagem TEXT NOT NULL
+        )
+    `);
+
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS Produtos (
+            id_produto INT PRIMARY KEY AUTO_INCREMENT,
+            nome_produto VARCHAR(100) NOT NULL,
+            categoria VARCHAR(100) NOT NULL,
+            valor DECIMAL(10,2) NOT NULL,
+            imagem VARCHAR(255)
+        )
+    `);
+
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS carrinho (
+            id_carrinho INT AUTO_INCREMENT PRIMARY KEY,
+            id_usuario INT NOT NULL,
+            data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+        )
+    `);
+
+    await configBanco.execute(`
+        CREATE TABLE IF NOT EXISTS itens_carrinho (
+            id_item INT AUTO_INCREMENT PRIMARY KEY,
+            id_carrinho INT NOT NULL,
+            id_produto INT NOT NULL,
+            quantidade INT DEFAULT 1,
+            FOREIGN KEY (id_carrinho) REFERENCES carrinho(id_carrinho),
+            FOREIGN KEY (id_produto) REFERENCES Produtos(id_produto)
+        )
+    `);
+
+    console.log("Tabelas verificadas e criadas!");
+}
+
  
 app.use(express.static("public"));
  
-app.listen(PORT, () => {
-    iniciar();
-    console.log("Servidor rodando");
-});
+async function iniciarServidor() {
+    await criarTabelas();
+    await iniciar();
+
+    app.listen(PORT, () => {
+        console.log("Servidor rodando");
+    });
+}
+
+iniciarServidor();
