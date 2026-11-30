@@ -302,7 +302,150 @@ function requerLogin (req, res, next) {
         res.status(401).json({ error: "Sessão expirada ou inválida."})
     }
 }
- 
+
+
+
+
+function requerLoginCliente(req, res, next) {
+    const token = req.cookies.token_cliente;
+
+    if (!token) {
+        return res.status(401).json({
+            erro: "Faça login para continuar."
+        });
+    }
+
+    try {
+        const valor = jwt.verify(token, process.env.JWT_SECRET);
+
+        req.idUsuario = Number(valor.sub);
+
+        next();
+
+    } catch (erro) {
+        return res.status(401).json({
+            erro: "Sessão expirada ou inválida."
+        });
+    }
+}
+
+
+app.get("/api/carrinho", requerLoginCliente, async (req, res) => {
+    try {
+        const [itens] = await configBanco.execute(
+            `SELECT ic.id_item, p.nome_produto, p.valor,
+            ic.quantidade, p.imagem
+            FROM carrinho c
+            INNER JOIN itens_carrinho ic
+            ON c.id_carrinho = ic.id_carrinho
+            INNER JOIN Produtos p
+            ON ic.id_produto = p.id_produto
+            WHERE c.id_usuario = ?`,
+            [req.idUsuario]
+        );
+
+        res.json(itens);
+
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json({ erro: "Erro ao carregar carrinho." });
+    }
+});
+
+
+
+app.post("/api/carrinho/adicionar", requerLoginCliente, async (req, res) => {
+    try {
+        const idProduto = Number(req.body.id_produto);
+
+        if (!Number.isInteger(idProduto) || idProduto <= 0) {
+            return res.status(400).json({
+                erro: "Produto inválido."
+            });
+        }
+
+        const [produto] = await configBanco.execute(
+            "SELECT id_produto FROM Produtos WHERE id_produto = ?",
+            [idProduto]
+        );
+
+        if (produto.length === 0) {
+            return res.status(404).json({
+                erro: "Produto não encontrado."
+            });
+        }
+
+        let [carrinhos] = await configBanco.execute(
+            "SELECT id_carrinho FROM carrinho WHERE id_usuario = ? LIMIT 1",
+            [req.idUsuario]
+        );
+
+        let idCarrinho;
+
+        if (carrinhos.length === 0) {
+            const [novoCarrinho] = await configBanco.execute(
+                "INSERT INTO carrinho (id_usuario) VALUES (?)",
+                [req.idUsuario]
+            );
+
+            idCarrinho = novoCarrinho.insertId;
+
+        } else {
+            idCarrinho = carrinhos[0].id_carrinho;
+        }
+
+        const [item] = await configBanco.execute(
+            `SELECT id_item, quantidade
+             FROM itens_carrinho
+             WHERE id_carrinho = ? AND id_produto = ?`,
+            [idCarrinho, idProduto]
+        );
+
+        if (item.length > 0) {
+            await configBanco.execute(
+                "UPDATE itens_carrinho SET quantidade = quantidade + 1 WHERE id_item = ?",
+                [item[0].id_item]
+            );
+
+        } else {
+            await configBanco.execute(
+                `INSERT INTO itens_carrinho
+                (id_carrinho, id_produto, quantidade)
+                VALUES (?, ?, 1)`,
+                [idCarrinho, idProduto]
+            );
+        }
+
+        res.json({
+            mensagem: "Produto adicionado ao carrinho!"
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        res.status(500).json({
+            erro: "Erro ao adicionar produto."
+        });
+    }
+});
+
+app.delete("/api/carrinho/remover", requerLoginCliente, async (req, res) => {
+    try {
+        await configBanco.execute(
+            `DELETE ic FROM itens_carrinho ic
+            INNER JOIN carrinho c
+            ON ic.id_carrinho = c.id_carrinho
+            WHERE ic.id_item = ? AND c.id_usuario = ?`,
+            [req.body.id_item, req.idUsuario]
+        );
+
+        res.json({ mensagem: "Produto removido!" });
+
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json({ erro: "Erro ao remover produto." });
+    }
+});
  
  
 app.get("/api/auth/logado", requerLogin, async (req, res) => {
@@ -364,7 +507,7 @@ app.get("/api/quantidadeProdutos", requerLogin, async (req, res) => {
 app.get("/api/produtos", async (req, res) => {
     try {
         const [produtos] = await configBanco.execute(
-        "SELECT nome_produto, categoria, valor, imagem FROM Produtos"
+        "SELECT id_produto, nome_produto, categoria, valor, imagem FROM Produtos"
         );
  
         res.json(produtos);

@@ -166,6 +166,10 @@ class Gerenciador {
                       ${produto.categoria}
                   </p>
 
+                  <button class="btn-adicionar" data-id="${produto.id_produto}">
+                      Adicionar ao carrinho
+                  </button>
+
               </div>
           `;
       }
@@ -449,4 +453,45 @@ botoesFiltro.forEach((botao) => {
 
     });
 
+});
+
+async function adicionarCarrinho(id) {
+    try {
+        const resposta = await fetch("/api/carrinho/adicionar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id_produto: id
+            })
+        });
+
+        const resultado = await resposta.json();
+
+        if (resposta.status === 401) {
+            alert("Faça login para adicionar produtos ao carrinho.");
+            window.location.href = "loginUsuarios.html";
+            return;
+        }
+
+        if (!resposta.ok) {
+            throw new Error(resultado.erro);
+        }
+
+        alert("Produto adicionado ao carrinho!");
+
+    } catch (erro) {
+        console.log(erro);
+        alert("Erro ao adicionar produto.");
+    }
+}
+
+document.addEventListener("click", (e) => {
+    const botao = e.target.closest(".btn-adicionar");
+
+    if (botao) {
+        const id = Number(botao.dataset.id);
+        adicionarCarrinho(id);
+    }
 });
