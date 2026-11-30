@@ -43,8 +43,8 @@ app.use(helmet({
 const configBanco = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
-    port: process.env.DB_PORT,
-    password: "",
+    port: Number(process.env.DB_PORT),
+    password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME
 });
 
@@ -54,7 +54,7 @@ const configBanco = mysql.createPool({
  
 //verificar tudo a baixo ate o próximo  //
 const TEMPO_SESSAO = 15;
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
  
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error("Faltou criar o segredo JWT")
@@ -619,7 +619,7 @@ app.get("/api/pdf", requerLogin, async (req, res) => {
  
 app.use(express.static("public"));
  
-app.listen (PORT, () => {
-    iniciar()
-    console.log("Servidor rodando")
-})
+app.listen(PORT, () => {
+    iniciar();
+    console.log("Servidor rodando");
+});
