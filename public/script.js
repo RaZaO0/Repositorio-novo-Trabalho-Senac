@@ -299,11 +299,12 @@ if (caixaLogin && painelAdm) {
 
 
 function abrirMenu() {
-  const menu = document.querySelector(".links-navbar");
+    const menu = document.querySelector(".links-navbar");
 
-  menu.classList.toggle("ativo");
+    if (menu) {
+        menu.classList.toggle("ativo");
+    }
 }
-
 
 
 //isaque
