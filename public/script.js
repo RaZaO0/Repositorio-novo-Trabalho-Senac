@@ -298,12 +298,13 @@ if (caixaLogin && painelAdm) {
 }
 
 
-function abrirMenu() {
-    const menu = document.querySelector(".links-navbar");
+const botaoMenu = document.querySelector(".menu-mobile");
+const menuMobile = document.querySelector(".links-navbar");
 
-    if (menu) {
-        menu.classList.toggle("ativo");
-    }
+if (botaoMenu && menuMobile) {
+    botaoMenu.addEventListener("click", () => {
+        menuMobile.classList.toggle("ativo");
+    });
 }
 
 
