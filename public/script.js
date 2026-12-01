@@ -166,9 +166,17 @@ class Gerenciador {
                       ${produto.categoria}
                   </p>
 
-                  <button class="btn-adicionar" data-id="${produto.id_produto}">
-                      Adicionar ao carrinho
-                  </button>
+                  <div class="botoes-compra">
+
+                    <button class="btn-adicionar" data-id="${produto.id_produto}">
+                        Adicionar ao carrinho
+                    </button>
+
+                    <button class="btn-comprar-agora" data-id="${produto.id_produto}">
+                        Comprar agora
+                    </button>
+
+                </div>
 
               </div>
           `;
@@ -457,7 +465,8 @@ botoesFiltro.forEach((botao) => {
 
 });
 
-async function adicionarCarrinho(id) {
+
+async function adicionarCarrinho(id, comprarAgora = false) {
     try {
         const resposta = await fetch("/api/carrinho/adicionar", {
             method: "POST",
@@ -481,7 +490,11 @@ async function adicionarCarrinho(id) {
             throw new Error(resultado.erro);
         }
 
-        alert("Produto adicionado ao carrinho!");
+        if (comprarAgora) {
+            window.location.href = "carrinho.html";
+        } else {
+            alert("Produto adicionado ao carrinho!");
+        }
 
     } catch (erro) {
         console.log(erro);
@@ -489,11 +502,21 @@ async function adicionarCarrinho(id) {
     }
 }
 
-document.addEventListener("click", (e) => {
-    const botao = e.target.closest(".btn-adicionar");
 
-    if (botao) {
-        const id = Number(botao.dataset.id);
+
+document.addEventListener("click", (e) => {
+
+    const botaoAdicionar = e.target.closest(".btn-adicionar");
+    const botaoComprar = e.target.closest(".btn-comprar-agora");
+
+    if (botaoAdicionar) {
+        const id = Number(botaoAdicionar.dataset.id);
         adicionarCarrinho(id);
     }
+
+    if (botaoComprar) {
+        const id = Number(botaoComprar.dataset.id);
+        adicionarCarrinho(id, true);
+    }
+
 });

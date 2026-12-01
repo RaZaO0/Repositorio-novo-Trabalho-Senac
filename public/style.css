@@ -24,6 +24,60 @@ body {
     min-height: 100vh;
 }
 
+
+.botoes-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-adicionar,
+.btn-comprar-agora {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+/* Adicionar ao carrinho */
+.btn-adicionar {
+    background: white;
+    color: #171717;
+    border: 1px solid #171717;
+}
+
+.btn-adicionar:hover {
+    background: #eeeeee;
+    transform: translateY(-2px);
+}
+
+/* Comprar agora */
+.btn-comprar-agora {
+    background: #171717;
+    color: white;
+    border: 1px solid #171717;
+}
+
+.btn-comprar-agora:hover {
+    background: #383838;
+    transform: translateY(-2px);
+}
+
+.btn-adicionar:active,
+.btn-comprar-agora:active {
+    transform: scale(0.98);
+}
+
+
+
+
 p {
     color: var(--cinza);
     line-height: 1.7;
